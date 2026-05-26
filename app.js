@@ -26,72 +26,272 @@ const DOA_INDEX = 3;
 const SEG_COUNT = SEGMENTS.length;
 const SEG_DEG = 360 / SEG_COUNT;
 
-const DOA_MSGS = [
+/* =========================================
+   LANGUAGE SYSTEM
+========================================= */
 
-  "আল্লাহ আপনার জীবন সুখময় করুন। আমীন। 🤲",
+let currentLang = 'bn';
 
-  "আপনার জন্য অনেক দোয়া রইল। 🌙",
+const TEXTS = {
 
-  "দোয়া তো অমূল্য — টাকায় কি সব কেনা যায়? ✨",
+  bn: {
 
-  "আল্লাহ আপনাকে উত্তম দুনিয়া ও আখিরাতে দান করুন। 💚",
+    badge:
+      'Eid Salami Spinner',
 
-  "একটি খাঁটি দোয়া হাজার টাকার চেয়ে দামি। 🌟",
+    title:
+      'ঈদ মোবারক!',
 
-  "আপনার জীবনে বরকত, শান্তি ও সুখ নেমে আসুক। 🌸",
+    subtitle:
+      'আপনার জন্য রইল ভালোবাসা ও দোয়া ✨',
 
-  "ঈদের আনন্দ আপনার হৃদয় ভরে তুলুক। ✨",
+    input:
+      'আপনার নাম লিখুন 🌙',
 
-  "আল্লাহ আপনার সকল নেক আশা পূরণ করুন। 🤍",
+    placeholder:
+      'নাম দিন এখানে...',
 
-  "আপনার জন্য অফুরন্ত রহমত ও ভালোবাসা রইল। 🌙",
+    spin:
+      'SPIN',
 
-  "জীবনের প্রতিটি পথে আল্লাহ আপনার সহায় হোন। 🤲",
+    modal:
+      'আপনার সালামি!',
 
-  "আপনার ঘর ভরে উঠুক শান্তি ও হাসিতে। 💫",
+    doaLabel:
+      'দোয়া 🌙',
 
-  "ঈদ হোক আপনার জীবনের নতুন সুখের শুরু। 🌟",
+    share:
+      'SHARE',
 
-  "আল্লাহ আপনার দুঃখগুলো ক্ষমা করে দিক। 💚",
+    ameen:
+      'আমীন',
 
-  "আপনার প্রতিটি দিন হোক বরকতময়। ✨",
+    footer:
+      'Made with 🤍 by',
 
-  "দোয়ার চেয়ে সুন্দর উপহার আর কিছু নেই। 🤍",
+    modalPrefix:
+      'প্রিয়',
 
-  "আল্লাহ আপনার রিজিক ও সুখ বাড়িয়ে দিন। 🌸",
+    modalSuffix:
+      '— আপনার জন্য রইল...',
 
-  "আপনার জীবনে নেমে আসুক চাঁদের মতো প্রশান্তি। 🌙",
+    shareText:
+`🌙 ঈদ সালামি স্পিনার!
 
-  "হাসি, সুখ আর শান্তিতে কাটুক আপনার দিনগুলো। 💫",
+আমি সুন্দর একটি দোয়া পেয়েছি 🤲
 
-  "আল্লাহ আপনাকে সর্বদা হেফাজতে রাখুন। 🤲",
+ঈদ মোবারক! ✨`,
 
-  "আপনার হৃদয় ভরে উঠুক ঈদের আনন্দে। ✨",
+    doa: [
 
-  "আপনার জন্য রইল অন্তরের গভীর দোয়া। 💚",
+      "আল্লাহ আপনার জীবন সুখময় করুন। আমীন। 🤲",
+      "আপনার জন্য অনেক দোয়া রইল। 🌙",
+      "দোয়া তো অমূল্য — টাকায় কি সব কেনা যায়? ✨",
+      "আল্লাহ আপনাকে উত্তম দুনিয়া ও আখিরাতে দান করুন। 💚",
+      "একটি খাঁটি দোয়া হাজার টাকার চেয়ে দামি। 🌟",
+      "আপনার জীবনে বরকত, শান্তি ও সুখ নেমে আসুক। 🌸",
+      "ঈদের আনন্দ আপনার হৃদয় ভরে তুলুক। ✨",
+      "আল্লাহ আপনার সকল নেক আশা পূরণ করুন। 🤍",
+      "আপনার জন্য অফুরন্ত রহমত ও ভালোবাসা রইল। 🌙",
+      "জীবনের প্রতিটি পথে আল্লাহ আপনার সহায় হোন। 🤲",
+      "আপনার ঘর ভরে উঠুক শান্তি ও হাসিতে। 💫",
+      "ঈদ হোক আপনার জীবনের নতুন সুখের শুরু। 🌟",
+      "আল্লাহ আপনার দুঃখগুলো ক্ষমা করে দিন। 💚",
+      "আপনার প্রতিটি দিন হোক বরকতময়। ✨",
+      "দোয়ার চেয়ে সুন্দর উপহার আর কিছু নেই। 🤍",
+      "আল্লাহ আপনার রিজিক ও সুখ বাড়িয়ে দিন। 🌸",
+      "আপনার জীবনে নেমে আসুক চাঁদের মতো প্রশান্তি। 🌙",
+      "হাসি, সুখ আর শান্তিতে কাটুক আপনার দিনগুলো। 💫",
+      "আল্লাহ আপনাকে সর্বদা হেফাজতে রাখুন। 🤲",
+      "আপনার হৃদয় ভরে উঠুক ঈদের আনন্দে। ✨",
+      "আপনার জন্য রইল অন্তরের গভীর দোয়া। 💚",
+      "আল্লাহ আপনার পরিবারকে সুখে রাখুন। 🌸",
+      "প্রতিটি সকাল হোক আপনার জন্য রহমতের বার্তা। 🌙",
+      "আপনার জীবনের প্রতিটি অধ্যায় সুন্দর হোক। ✨",
+      "ভালোবাসা, শান্তি ও বরকতে ভরে উঠুক আপনার জীবন। 🤍",
+      "আল্লাহ আপনাকে নেক পথে অটল রাখুন। 🤲",
+      "আপনার মন থেকে সব কষ্ট দূর হয়ে যাক। 💫",
+      "ঈদের খুশি আপনার জীবনে দীর্ঘস্থায়ী হোক। 🌟",
+      "আপনার জন্য রইল চাঁদের আলোয় ভরা শুভেচ্ছা। 🌙",
+      "আল্লাহ আপনার মুখে সবসময় হাসি রাখুন। 💚"
 
-  "আল্লাহ আপনার পরিবারকে সুখে রাখুক। 🌸",
+    ]
 
-  "প্রতিটি সকাল হোক আপনার জন্য রহমতের বার্তা। 🌙",
+  },
 
-  "আপনার জীবনের প্রতিটি অধ্যায় সুন্দর হোক। ✨",
+  en: {
 
-  "ভালোবাসা, শান্তি ও বরকতে ভরে উঠুক আপনার জীবন। 🤍",
+    badge:
+      'Eid Salami Spinner',
 
-  "আল্লাহ আপনাকে নেক পথে অটল রাখুক। 🤲",
+    title:
+      'Eid Mubarak!',
 
-  "আপনার মন থেকে সব কষ্ট দূর হয়ে যাক। 💫",
+    subtitle:
+      'Sending love, blessings & duas ✨',
 
-  "ঈদের খুশি আপনার জীবনে দীর্ঘস্থায়ী হোক। 🌟",
+    input:
+      'Enter your name 🌙',
 
-  "আপনার জন্য রইল চাঁদের আলোয় ভরা শুভেচ্ছা। 🌙",
+    placeholder:
+      'Type your name here...',
 
-  "আল্লাহ আপনার মুখে সবসময় হাসি রাখুন। 💚"
+    spin:
+      'SPIN',
 
-];
+    modal:
+      'Your Salami!',
+
+    doaLabel:
+      'Doa 🌙',
+
+    share:
+      'SHARE',
+
+    ameen:
+      'AMEEN',
+
+    footer:
+      'Made with 🤍 by',
+
+    modalPrefix:
+      'Dear',
+
+    modalSuffix:
+      '— this doa is for you...',
+
+    shareText:
+`🌙 Eid Salami Spinner!
+
+I received a beautiful doa 🤲
+
+Eid Mubarak! ✨`,
+
+    doa: [
+
+      "May Allah fill your life with happiness and peace. 🤲",
+      "Sending heartfelt duas your way. 🌙",
+      "A sincere prayer is more valuable than money. ✨",
+      "May Allah grant you goodness in this life and the next. 💚",
+      "May your life be filled with barakah and light. 🌟",
+      "May peace and mercy surround your heart always. 🌸",
+      "May your home be filled with smiles and blessings. ✨",
+      "Wishing you endless happiness this Eid. 🤍",
+      "May Allah guide and protect you at every step. 🌙",
+      "May your days shine with joy and serenity. 🤲",
+      "May your future be bright with hope and success. 💫",
+      "May Allah ease every hardship in your life. 🌟",
+      "A beautiful dua is the greatest gift of all. 💚",
+      "May your heart always stay close to peace and faith. ✨",
+      "Wishing you warmth, kindness, and endless blessings. 🤍",
+      "May your soul find comfort and tranquility. 🌸",
+      "May Allah keep you smiling through every season. 🌙",
+      "May your life overflow with mercy and barakah. 💫",
+      "May your dreams be blessed with goodness and light. 🤲",
+      "Wishing you a beautiful Eid full of unforgettable moments. ✨",
+      "May Allah protect you and your loved ones always. 💚",
+      "May happiness stay with you wherever you go. 🌟",
+      "May your heart bloom with gratitude and joy. 🌸",
+      "May Allah shower your life with endless rahmah. 🌙",
+      "Wishing you comfort, success, and inner peace. ✨",
+      "May your journey through life be filled with blessings. 🤍",
+      "May every sunrise bring hope and happiness to you. 🤲",
+      "May your heart stay light and your soul stay peaceful. 💫",
+      "May Allah accept all your sincere prayers. 🌟",
+      "Wishing you love, laughter, and beautiful memories this Eid. 💚"
+
+    ]
+
+  }
+
+};
 
 let currentAngle = 0;
 let isSpinning = false;
+
+/* =========================================
+   UPDATE LANGUAGE
+========================================= */
+
+function updateLanguage(){
+
+  const t = TEXTS[currentLang];
+
+  document.documentElement.lang =
+    currentLang;
+
+  document.getElementById(
+    'badgeText'
+  ).textContent = t.badge;
+
+  document.getElementById(
+    'mainTitle'
+  ).textContent = t.title;
+
+  document.getElementById(
+    'subtitle'
+  ).textContent = t.subtitle;
+
+  document.getElementById(
+    'inputLabel'
+  ).textContent = t.input;
+
+  document.getElementById(
+    'nameInput'
+  ).placeholder = t.placeholder;
+
+  document.getElementById(
+    'spinBtn'
+  ).textContent = t.spin;
+
+  document.getElementById(
+    'modalTitle'
+  ).textContent = t.modal;
+
+  document.getElementById(
+    'modalDoaText'
+  ).textContent = t.doaLabel;
+
+  document.getElementById(
+    'btnShare'
+  ).textContent = t.share;
+
+  document.getElementById(
+    'ameenBtn'
+  ).textContent = t.ameen;
+
+  document.getElementById(
+    'footerText'
+  ).textContent = t.footer;
+
+  document.getElementById(
+    'langToggle'
+  ).textContent =
+    currentLang === 'bn'
+    ? 'English'
+    : 'বাংলা';
+
+}
+
+/* =========================================
+   LANGUAGE TOGGLE
+========================================= */
+
+document.getElementById(
+  'langToggle'
+).addEventListener(
+  'click',
+  ()=>{
+
+    currentLang =
+      currentLang === 'bn'
+      ? 'en'
+      : 'bn';
+
+    updateLanguage();
+
+  }
+);
 
 /* =========================================
    AUDIO
@@ -99,173 +299,110 @@ let isSpinning = false;
 
 let audioCtx = null;
 
-function getAudio() {
-  if (!audioCtx) {
+function getAudio(){
+
+  if(!audioCtx){
+
     audioCtx = new (
       window.AudioContext ||
       window.webkitAudioContext
     )();
+
   }
 
   return audioCtx;
+
 }
 
-function playTick(speed) {
+function playTick(){
 
-  try {
+  try{
 
     const ac = getAudio();
 
-    const osc = ac.createOscillator();
-    const gain = ac.createGain();
+    const osc =
+      ac.createOscillator();
+
+    const gain =
+      ac.createGain();
 
     osc.connect(gain);
+
     gain.connect(ac.destination);
 
-    const slowness = Math.max(0, 1 - speed / 18);
-
-    osc.frequency.value = 420 + slowness * 340;
+    osc.frequency.value = 550;
 
     gain.gain.setValueAtTime(
-      0.18 + slowness * 0.28,
+      0.08,
       ac.currentTime
     );
 
     gain.gain.exponentialRampToValueAtTime(
       0.001,
-      ac.currentTime + 0.06
+      ac.currentTime + 0.05
     );
 
-    osc.type = 'triangle';
+    osc.start();
 
-    osc.start(ac.currentTime);
-    osc.stop(ac.currentTime + 0.07);
+    osc.stop(
+      ac.currentTime + 0.05
+    );
 
-  } catch(e) {}
+  }catch(e){}
 
 }
 
-function playChime() {
+function playChime(){
 
-  try {
+  try{
 
     const ac = getAudio();
 
-    [523,659,784,1047].forEach((freq,i)=>{
+    [523,659,784].forEach(
+      (freq,i)=>{
 
-      const osc = ac.createOscillator();
-      const gain = ac.createGain();
+        const osc =
+          ac.createOscillator();
 
-      osc.connect(gain);
-      gain.connect(ac.destination);
+        const gain =
+          ac.createGain();
 
-      osc.frequency.value = freq;
+        osc.connect(gain);
 
-      const t = ac.currentTime + i * 0.12;
+        gain.connect(ac.destination);
 
-      gain.gain.setValueAtTime(0,t);
+        osc.frequency.value =
+          freq;
 
-      gain.gain.linearRampToValueAtTime(
-        0.12,
-        t + 0.03
-      );
+        const t =
+          ac.currentTime +
+          i * 0.12;
 
-      gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        t + 0.5
-      );
-
-      osc.start(t);
-      osc.stop(t + 0.52);
-
-    });
-
-  } catch(e){}
-
-}
-
-/* =========================================
-   STARS
-========================================= */
-
-(function(){
-
-  const canvas = document.getElementById('stars-canvas');
-  const ctx = canvas.getContext('2d');
-
-  let stars = [];
-
-  function resize(){
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    stars = Array.from({length:120},()=>({
-
-      x:Math.random() * canvas.width,
-      y:Math.random() * canvas.height,
-
-      r:Math.random() * 1.3 + 0.2,
-
-      speed:Math.random() * 0.007 + 0.003,
-
-      phase:Math.random() * Math.PI * 2
-
-    }));
-
-  }
-
-  function draw(t){
-
-    ctx.clearRect(
-      0,
-      0,
-      canvas.width,
-      canvas.height
-    );
-
-    stars.forEach(star=>{
-
-      const alpha =
-        0.25 +
-        0.55 *
-        Math.abs(
-          Math.sin(
-            t * star.speed + star.phase
-          )
+        gain.gain.setValueAtTime(
+          0,
+          t
         );
 
-      ctx.beginPath();
+        gain.gain.linearRampToValueAtTime(
+          0.1,
+          t + 0.03
+        );
 
-      ctx.arc(
-        star.x,
-        star.y,
-        star.r,
-        0,
-        Math.PI * 2
-      );
+        gain.gain.exponentialRampToValueAtTime(
+          0.001,
+          t + 0.4
+        );
 
-      ctx.fillStyle =
-        `rgba(255,240,180,${alpha})`;
+        osc.start(t);
 
-      ctx.fill();
+        osc.stop(t + 0.45);
 
-    });
+      }
+    );
 
-    requestAnimationFrame(draw);
+  }catch(e){}
 
-  }
-
-  resize();
-
-  window.addEventListener(
-    'resize',
-    resize
-  );
-
-  requestAnimationFrame(draw);
-
-})();
+}
 
 /* =========================================
    DRAW WHEEL
@@ -273,7 +410,10 @@ function playChime() {
 
 function drawWheel(){
 
-  const canvas = document.getElementById('wheel');
+  const canvas =
+    document.getElementById(
+      'wheel'
+    );
 
   const size =
     canvas.parentElement.clientWidth;
@@ -281,159 +421,88 @@ function drawWheel(){
   canvas.width = size;
   canvas.height = size;
 
-  canvas.style.transform =
-    `rotate(${currentAngle}deg)`;
-
-  const ctx = canvas.getContext('2d');
+  const ctx =
+    canvas.getContext('2d');
 
   const cx = size / 2;
   const cy = size / 2;
-
-  const r = size / 2 - 2;
+  const r = size / 2;
 
   const seg =
     (Math.PI * 2) / SEG_COUNT;
 
-  SEGMENTS.forEach((label,i)=>{
+  SEGMENTS.forEach(
+    (label,i)=>{
 
-    const start =
-      i * seg - Math.PI / 2;
+      const start =
+        i * seg - Math.PI / 2;
 
-    const end = start + seg;
+      const end =
+        start + seg;
 
-    const [c1,c2] = COLORS[i];
+      const [c1,c2] =
+        COLORS[i];
 
-    const grad =
-      ctx.createRadialGradient(
-        cx * 0.6,
-        cy * 0.6,
-        r * 0.1,
+      const grad =
+        ctx.createLinearGradient(
+          0,
+          0,
+          size,
+          size
+        );
+
+      grad.addColorStop(0,c1);
+      grad.addColorStop(1,c2);
+
+      ctx.beginPath();
+
+      ctx.moveTo(cx,cy);
+
+      ctx.arc(
         cx,
         cy,
-        r
+        r,
+        start,
+        end
       );
 
-    grad.addColorStop(0,c2);
-    grad.addColorStop(1,c1);
+      ctx.closePath();
 
-    ctx.beginPath();
+      ctx.fillStyle = grad;
 
-    ctx.moveTo(cx,cy);
+      ctx.fill();
 
-    ctx.arc(
-      cx,
-      cy,
-      r,
-      start,
-      end
-    );
+      ctx.save();
 
-    ctx.closePath();
+      ctx.translate(cx,cy);
 
-    ctx.fillStyle = grad;
-    ctx.fill();
+      ctx.rotate(start + seg / 2);
 
-    ctx.strokeStyle =
-      'rgba(0,0,0,0.28)';
+      ctx.textAlign = 'right';
 
-    ctx.lineWidth = 1.5;
-
-    ctx.stroke();
-
-    /* LABEL */
-
-    ctx.save();
-
-    ctx.translate(cx,cy);
-
-    ctx.rotate(start + seg / 2);
-
-    ctx.textAlign = 'right';
-
-    const isDoa =
-      label === 'দোয়া';
-
-    ctx.fillStyle =
-      isDoa
-      ? '#f5c842'
-      : 'rgba(255,255,255,0.92)';
-
-    ctx.font =
-      isDoa
-      ? `bold ${size * 0.067}px 'Noto Sans Bengali'`
-      : `600 ${size * 0.059}px 'Noto Sans Bengali'`;
-
-    ctx.shadowColor =
-      'rgba(0,0,0,0.75)';
-
-    ctx.shadowBlur = 4;
-
-    ctx.fillText(
-      label,
-      r * 0.86,
-      size * 0.023
-    );
-
-    if(isDoa){
+      ctx.fillStyle = '#fff';
 
       ctx.font =
-        `${size * 0.055}px serif`;
-
-      ctx.fillStyle =
-        'rgba(245,200,66,0.7)';
+        `bold ${size * 0.06}px sans-serif`;
 
       ctx.fillText(
-        '🌙',
-        r * 0.55,
-        size * 0.024
+        label,
+        r * 0.82,
+        10
       );
 
+      ctx.restore();
+
     }
-
-    ctx.restore();
-
-  });
-
-  ctx.beginPath();
-
-  ctx.arc(
-    cx,
-    cy,
-    r,
-    0,
-    Math.PI * 2
   );
-
-  ctx.strokeStyle =
-    'rgba(245,200,66,0.38)';
-
-  ctx.lineWidth = 2.5;
-
-  ctx.stroke();
 
 }
 
 drawWheel();
 
-window.addEventListener(
-  'resize',
-  drawWheel
-);
-
 /* =========================================
-   HELPERS
+   SPIN
 ========================================= */
-
-function canonicalAngle(idx){
-
-  const raw =
-    360 -
-    idx * SEG_DEG -
-    SEG_DEG / 2;
-
-  return ((raw % 360) + 360) % 360;
-
-}
 
 function easeOutExpo(t){
 
@@ -443,16 +512,14 @@ function easeOutExpo(t){
 
 }
 
-/* =========================================
-   SPIN
-========================================= */
-
-function function spinWheel(){
+function spinWheel(){
 
   if(isSpinning) return;
 
   const input =
-    document.getElementById('nameInput');
+    document.getElementById(
+      'nameInput'
+    );
 
   const name =
     input.value.trim();
@@ -460,65 +527,51 @@ function function spinWheel(){
   if(!name){
 
     shakeInput();
+
     return;
 
   }
 
-  try{
-    getAudio().resume();
-  }catch(e){}
-
   isSpinning = true;
 
-  const button =
-    document.getElementById('spinBtn');
-
   const wheel =
-    document.getElementById('wheel');
-
-  const pointer =
-    document.querySelector('.pointer');
+    document.getElementById(
+      'wheel'
+    );
 
   const outer =
-    document.getElementById('wheelOuter');
+    document.getElementById(
+      'wheelOuter'
+    );
+
+  const button =
+    document.getElementById(
+      'spinBtn'
+    );
 
   button.disabled = true;
 
-  outer.classList.add('is-spinning');
-
-  /* ALWAYS TARGET DOA */
+  outer.classList.add(
+    'is-spinning'
+  );
 
   const doaAngle =
     360 -
     (DOA_INDEX * SEG_DEG) -
     (SEG_DEG / 2);
 
-  /* RANDOM EXTRA SPINS */
-
-  const extraSpins =
-    5 + Math.floor(Math.random() * 3);
-
-  /* RANDOM SMALL OFFSET */
-
-  const randomOffset =
-    (Math.random() * 12) - 6;
-
   const target =
     currentAngle +
-    (extraSpins * 360) +
+    (6 * 360) +
     doaAngle +
-    randomOffset;
+    ((Math.random()*10)-5);
 
-  const startAngle =
+  const start =
     currentAngle;
 
-  const duration =
-    5000 +
-    Math.random() * 1200;
+  const duration = 5200;
 
   let startTime = null;
-
-  let lastSeg = -1;
 
   function animate(now){
 
@@ -538,46 +591,13 @@ function function spinWheel(){
       easeOutExpo(t);
 
     currentAngle =
-      startAngle +
-      (target - startAngle) * eased;
+      start +
+      (target - start) * eased;
 
     wheel.style.transform =
       `rotate(${currentAngle}deg)`;
 
-    /* TICK SOUND */
-
-    const speed =
-      (target - startAngle) *
-      Math.pow(2,-10 * t) *
-      Math.LN2 *
-      10 /
-      duration;
-
-    const seg =
-      Math.floor(
-        (
-          (
-            currentAngle % 360
-          ) + 360
-        ) % 360 / SEG_DEG
-      );
-
-    if(seg !== lastSeg){
-
-      lastSeg = seg;
-
-      playTick(speed * 1000);
-
-      pointer.style.transform =
-        'rotate(14deg) scaleY(1.4)';
-
-      setTimeout(()=>{
-
-        pointer.style.transform = '';
-
-      },60);
-
-    }
+    playTick();
 
     if(t < 1){
 
@@ -585,15 +605,7 @@ function function spinWheel(){
         animate
       );
 
-    } else {
-
-      /* FORCE FINAL PERFECT POSITION */
-
-      currentAngle =
-        target;
-
-      wheel.style.transform =
-        `rotate(${currentAngle}deg)`;
+    }else{
 
       isSpinning = false;
 
@@ -614,23 +626,26 @@ function function spinWheel(){
 }
 
 /* =========================================
-   RESULT MODAL
+   RESULT
 ========================================= */
 
 function showResult(name){
 
+  const t =
+    TEXTS[currentLang];
+
   const msg =
-    DOA_MSGS[
+    t.doa[
       Math.floor(
         Math.random() *
-        DOA_MSGS.length
+        t.doa.length
       )
     ];
 
   document.getElementById(
     'modalName'
   ).textContent =
-    `প্রিয় ${name} — আপনার জন্য...`;
+    `${t.modalPrefix} ${name} ${t.modalSuffix}`;
 
   document.getElementById(
     'modalMessage'
@@ -654,26 +669,26 @@ function showResult(name){
 
   setTimeout(()=>{
 
-    modal.classList.add('show');
+    modal.classList.add(
+      'show'
+    );
 
   },20);
 
   playChime();
 
-  setTimeout(()=>{
+  confetti({
 
-    confetti({
-      particleCount:70,
-      spread:75,
-      colors:[
-        '#f5c842',
-        '#0d9b6e',
-        '#ffe680'
-      ],
-      origin:{y:0.6}
-    });
+    particleCount:80,
+    spread:70,
 
-  },100);
+    colors:[
+      '#f5c842',
+      '#16c98e',
+      '#ffffff'
+    ]
+
+  });
 
   document.getElementById(
     'spinBtn'
@@ -694,13 +709,15 @@ function closeModal(){
 
   setTimeout(()=>{
 
-    modal.style.display = 'none';
+    modal.style.display =
+      'none';
 
     document.getElementById(
       'modalOverlay'
-    ).style.display = 'none';
+    ).style.display =
+      'none';
 
-  },350);
+  },300);
 
 }
 
@@ -711,20 +728,21 @@ function closeModal(){
 function shareResult(){
 
   const text =
-`🌙 ঈদ সালামি স্পিনার!
-
-আমি দোয়া পেয়েছি 🤲
-
-ঈদ মোবারক! ✨`;
+    TEXTS[currentLang]
+    .shareText;
 
   if(navigator.share){
 
     navigator.share({
-      title:'ঈদ সালামি স্পিনার',
+
+      title:
+        'Eid Salami Spinner',
+
       text
+
     });
 
-  } else {
+  }else{
 
     navigator.clipboard.writeText(
       text
@@ -745,7 +763,9 @@ function shakeInput(){
       'nameInput'
     );
 
-  input.classList.add('error');
+  input.classList.add(
+    'error'
+  );
 
   setTimeout(()=>{
 
@@ -753,7 +773,7 @@ function shakeInput(){
       'error'
     );
 
-  },1200);
+  },700);
 
 }
 
@@ -765,12 +785,6 @@ document.addEventListener(
   'keydown',
   e=>{
 
-    if(e.key === 'Escape'){
-
-      closeModal();
-
-    }
-
     if(
       e.key === 'Enter' &&
       !isSpinning
@@ -780,5 +794,19 @@ document.addEventListener(
 
     }
 
+    if(
+      e.key === 'Escape'
+    ){
+
+      closeModal();
+
+    }
+
   }
 );
+
+/* =========================================
+   INIT
+========================================= */
+
+updateLanguage();
