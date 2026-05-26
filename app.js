@@ -447,7 +447,7 @@ function easeOutExpo(t){
    SPIN
 ========================================= */
 
-function spinWheel(){
+function function spinWheel(){
 
   if(isSpinning) return;
 
@@ -486,15 +486,35 @@ function spinWheel(){
 
   outer.classList.add('is-spinning');
 
-  const startAngle =
-    currentAngle;
+  /* ALWAYS TARGET DOA */
+
+  const doaAngle =
+    360 -
+    (DOA_INDEX * SEG_DEG) -
+    (SEG_DEG / 2);
+
+  /* RANDOM EXTRA SPINS */
+
+  const extraSpins =
+    5 + Math.floor(Math.random() * 3);
+
+  /* RANDOM SMALL OFFSET */
+
+  const randomOffset =
+    (Math.random() * 12) - 6;
 
   const target =
     currentAngle +
-    (5 * 360) +
-    canonicalAngle(DOA_INDEX);
+    (extraSpins * 360) +
+    doaAngle +
+    randomOffset;
 
-  const duration = 5200;
+  const startAngle =
+    currentAngle;
+
+  const duration =
+    5000 +
+    Math.random() * 1200;
 
   let startTime = null;
 
@@ -523,6 +543,8 @@ function spinWheel(){
 
     wheel.style.transform =
       `rotate(${currentAngle}deg)`;
+
+    /* TICK SOUND */
 
     const speed =
       (target - startAngle) *
@@ -564,6 +586,14 @@ function spinWheel(){
       );
 
     } else {
+
+      /* FORCE FINAL PERFECT POSITION */
+
+      currentAngle =
+        target;
+
+      wheel.style.transform =
+        `rotate(${currentAngle}deg)`;
 
       isSpinning = false;
 
