@@ -1,21 +1,45 @@
 <!DOCTYPE html>
 <html lang="bn">
+
 <head>
+
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <title>ঈদ সালামি স্পিনার ✨</title>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
 
-  <link rel="stylesheet" href="style.css">
+  <title>Eid Salami Spinner ✨</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="style.css"
+  />
 
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Cinzel+Decorative:wght@700&display=swap"
+    rel="stylesheet"
+  >
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-  <script src="app.js" defer></script>
+  <script
+    src="app.js"
+    defer
+  ></script>
+
 </head>
 
 <body>
@@ -27,20 +51,39 @@
 
   <div class="accent-bar"></div>
 
+  <!-- LANGUAGE BUTTON -->
+  <button
+    id="langToggle"
+    class="lang-toggle"
+  >
+    English
+  </button>
+
   <div class="page">
 
     <!-- HEADER -->
     <div class="header">
 
       <div class="eid-badge">
+
         <span class="crescent">☽</span>
-        <span>Eid Salami Spinner</span>
+
+        <span id="badgeText">
+          Eid Salami Spinner
+        </span>
+
         <span class="crescent">☽</span>
+
       </div>
 
-      <h1>ঈদ মোবারক!</h1>
+      <h1 id="mainTitle">
+        ঈদ মোবারক!
+      </h1>
 
-      <div class="subtitle">
+      <div
+        class="subtitle"
+        id="subtitle"
+      >
         May joy find you this Eid
       </div>
 
@@ -53,7 +96,10 @@
     <!-- INPUT -->
     <div class="input-card">
 
-      <label class="input-label">
+      <label
+        class="input-label"
+        id="inputLabel"
+      >
         আপনার নাম লিখুন 🌙
       </label>
 
@@ -76,7 +122,10 @@
 
       <div class="pointer"></div>
 
-      <div class="wheel-outer" id="wheelOuter">
+      <div
+        class="wheel-outer"
+        id="wheelOuter"
+      >
 
         <div class="wheel-canvas-wrap">
 
@@ -105,30 +154,46 @@
 
     <!-- FOOTER -->
     <div class="footer">
-      Made with 🤍 by
+
+      <span id="footerText">
+        Made with 🤍 by
+      </span>
+
       <a
         href="https://github.com/shovon05"
         target="_blank"
       >
         shovon
       </a>
+
     </div>
 
   </div>
 
   <!-- MODAL OVERLAY -->
-  <div id="modalOverlay" onclick="closeModal()"></div>
+  <div
+    id="modalOverlay"
+    onclick="closeModal()"
+  ></div>
 
   <!-- RESULT MODAL -->
   <div id="resultModal">
 
-    <span class="modal-icon">🤲</span>
+    <span class="modal-icon">
+      🤲
+    </span>
 
-    <div class="modal-title">
+    <div
+      class="modal-title"
+      id="modalTitle"
+    >
       আপনার সালামি!
     </div>
 
-    <div class="modal-name" id="modalName"></div>
+    <div
+      class="modal-name"
+      id="modalName"
+    ></div>
 
     <div class="modal-result-box">
 
@@ -136,7 +201,10 @@
         اللَّهُمَّ بَارِكْ
       </div>
 
-      <div class="modal-doa-bn">
+      <div
+        class="modal-doa-bn"
+        id="modalDoaText"
+      >
         দোয়া 🌙
       </div>
 
@@ -151,6 +219,7 @@
 
       <button
         class="modal-btn modal-btn-outline"
+        id="ameenBtn"
         onclick="closeModal()"
       >
         AMEEN
