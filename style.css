@@ -574,3 +574,90 @@ body{
   }
 
 }
+
+/* =========================================
+   LANGUAGE TOGGLE
+========================================= */
+
+.lang-toggle{
+
+  position:fixed;
+
+  top:18px;
+  right:18px;
+
+  z-index:999;
+
+  border:none;
+
+  outline:none;
+
+  cursor:pointer;
+
+  padding:11px 18px;
+
+  border-radius:999px;
+
+  background:
+    rgba(255,255,255,0.06);
+
+  border:
+    1px solid rgba(245,200,66,0.18);
+
+  color:var(--gold);
+
+  font-size:13px;
+
+  font-weight:700;
+
+  letter-spacing:1px;
+
+  font-family:
+    'Noto Sans Bengali',
+    sans-serif;
+
+  backdrop-filter:blur(12px);
+
+  transition:0.25s;
+
+  box-shadow:
+    0 8px 30px rgba(0,0,0,0.35);
+
+}
+
+.lang-toggle:hover{
+
+  transform:
+    translateY(-2px);
+
+  background:
+    rgba(245,200,66,0.12);
+
+  border-color:
+    rgba(245,200,66,0.4);
+
+}
+
+.lang-toggle:active{
+
+  transform:
+    scale(0.96);
+
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+  .lang-toggle{
+
+    top:12px;
+    right:12px;
+
+    padding:10px 14px;
+
+    font-size:12px;
+
+  }
+
+}
