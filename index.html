@@ -2,228 +2,171 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
   <title>ঈদ সালামি স্পিনার ✨</title>
 
   <link rel="stylesheet" href="style.css">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
   <script src="app.js" defer></script>
 </head>
 
 <body>
 
-<canvas id="stars-canvas"></canvas>
-<canvas id="geo-canvas"></canvas>
+  <canvas id="stars-canvas"></canvas>
 
-<div class="blob blob-1"></div>
-<div class="blob blob-2"></div>
-<div class="blob blob-3"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
 
-<div class="accent-bar"></div>
+  <div class="accent-bar"></div>
 
-<div class="page">
+  <div class="page">
 
-  <!-- HEADER -->
-  <div class="header">
-    <div class="eid-badge">
-      <span class="crescent">☽</span>
-      <span>Eid Salami Spinner</span>
-      <span class="crescent">☽</span>
-    </div>
+    <!-- HEADER -->
+    <div class="header">
 
-    <h1>ঈদ মোবারক!</h1>
-
-    <div class="subtitle">
-      May joy find you this Eid
-    </div>
-  </div>
-
-  <div class="divider">
-    <span>✦</span>
-  </div>
-
-  <!-- INPUT -->
-  <div class="input-card">
-
-    <label class="input-label">
-      আপনার নাম লিখুন 🌙
-    </label>
-
-    <div class="input-row">
-
-      <input
-        type="text"
-        id="nameInput"
-        class="name-input"
-        placeholder="নাম দিন এখানে..."
-        autocomplete="off"
-      />
-
-      <button class="add-btn" onclick="addNameToQueue()">
-        +
-      </button>
-
-    </div>
-
-    <div class="queue-row" id="queueRow"></div>
-
-    <div class="queue-hint">
-      Enter চাপুন দ্রুত add করার জন্য
-    </div>
-
-  </div>
-
-  <!-- STATS -->
-  <div class="stats-bar">
-
-    <div class="stat-chip">
-      <span class="stat-value" id="statSpins">0</span>
-      <span class="stat-label">Spins</span>
-    </div>
-
-    <div class="stat-chip">
-      <span class="stat-value" id="statDoa">0</span>
-      <span class="stat-label">দোয়া</span>
-    </div>
-
-  </div>
-
-  <!-- WHEEL -->
-  <div class="wheel-wrapper">
-
-    <div class="pointer"></div>
-
-    <div class="wheel-outer" id="wheelOuter">
-
-      <div class="wheel-canvas-wrap">
-
-        <canvas id="wheel"></canvas>
-
-        <div class="spinning-ring"></div>
-
+      <div class="eid-badge">
+        <span class="crescent">☽</span>
+        <span>Eid Salami Spinner</span>
+        <span class="crescent">☽</span>
       </div>
 
-      <div class="wheel-center">
-        🌙
+      <h1>ঈদ মোবারক!</h1>
+
+      <div class="subtitle">
+        May joy find you this Eid
       </div>
 
     </div>
 
-  </div>
+    <div class="divider">
+      <span>✦</span>
+    </div>
 
-  <!-- BUTTON -->
-  <button
-    class="spin-btn"
-    id="spinBtn"
-    onclick="spinWheel()"
-    disabled
-  >
+    <!-- INPUT -->
+    <div class="input-card">
 
-    <span class="spin-btn-label">
+      <label class="input-label">
+        আপনার নাম লিখুন 🌙
+      </label>
+
+      <div class="input-row">
+
+        <input
+          type="text"
+          id="nameInput"
+          class="name-input"
+          placeholder="নাম দিন এখানে..."
+          autocomplete="off"
+        />
+
+      </div>
+
+    </div>
+
+    <!-- WHEEL -->
+    <div class="wheel-wrapper">
+
+      <div class="pointer"></div>
+
+      <div class="wheel-outer" id="wheelOuter">
+
+        <div class="wheel-canvas-wrap">
+
+          <canvas id="wheel"></canvas>
+
+          <div class="spinning-ring"></div>
+
+        </div>
+
+        <div class="wheel-center">
+          🌙
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- BUTTON -->
+    <button
+      class="spin-btn"
+      id="spinBtn"
+      onclick="spinWheel()"
+    >
       SPIN
-      <span id="spinBtnName" class="spin-btn-name"></span>
-    </span>
+    </button>
 
-  </button>
+    <!-- FOOTER -->
+    <div class="footer">
+      Made with 🤍 by
+      <a
+        href="https://github.com/shovon05"
+        target="_blank"
+      >
+        shovon
+      </a>
+    </div>
 
-  <!-- HISTORY -->
-  <div class="history-panel" id="historyPanel">
+  </div>
 
-    <div class="history-header">
+  <!-- MODAL OVERLAY -->
+  <div id="modalOverlay" onclick="closeModal()"></div>
 
-      <h3>History</h3>
+  <!-- RESULT MODAL -->
+  <div id="resultModal">
+
+    <span class="modal-icon">🤲</span>
+
+    <div class="modal-title">
+      আপনার সালামি!
+    </div>
+
+    <div class="modal-name" id="modalName"></div>
+
+    <div class="modal-result-box">
+
+      <div class="modal-doa-arabic">
+        اللَّهُمَّ بَارِكْ
+      </div>
+
+      <div class="modal-doa-bn">
+        দোয়া 🌙
+      </div>
+
+    </div>
+
+    <div
+      class="modal-message"
+      id="modalMessage"
+    ></div>
+
+    <div class="modal-actions">
 
       <button
-        class="history-clear"
-        onclick="clearHistory()"
+        class="modal-btn modal-btn-outline"
+        onclick="closeModal()"
       >
-        Clear
+        AMEEN
+      </button>
+
+      <button
+        class="modal-btn modal-btn-share"
+        id="btnShare"
+        onclick="shareResult()"
+      >
+        SHARE
       </button>
 
     </div>
 
-    <div class="history-list" id="historyList"></div>
-
   </div>
-
-  <!-- FOOTER -->
-  <div class="footer">
-    Made with 🤍 by
-    <a
-      href="https://github.com/shovon05"
-      target="_blank"
-    >
-      shovon
-    </a>
-  </div>
-
-</div>
-
-<!-- MODAL OVERLAY -->
-<div id="modalOverlay" onclick="closeModal()"></div>
-
-<!-- RESULT MODAL -->
-<div id="resultModal">
-
-  <span class="modal-icon">🤲</span>
-
-  <div class="modal-title">
-    আপনার সালামি!
-  </div>
-
-  <div class="modal-name" id="modalName"></div>
-
-  <div class="modal-result-box">
-
-    <div class="modal-doa-arabic">
-      اللَّهُمَّ بَارِكْ
-    </div>
-
-    <div class="modal-doa-bn">
-      দোয়া 🌙
-    </div>
-
-  </div>
-
-  <div
-    class="modal-message"
-    id="modalMessage"
-  ></div>
-
-  <div class="modal-actions">
-
-    <button
-      class="modal-btn modal-btn-outline"
-      onclick="closeModal()"
-    >
-      AMEEN
-    </button>
-
-    <button
-      class="modal-btn modal-btn-share"
-      id="btnShare"
-      onclick="shareResult()"
-    >
-      SHARE
-    </button>
-
-    <button
-      class="modal-btn modal-btn-again"
-      id="btnSpinAgain"
-      onclick="spinNext()"
-    >
-      NEXT
-    </button>
-
-  </div>
-
-  <div
-    class="next-name-badge"
-    id="nextNameBadge"
-  ></div>
-
-</div>
 
 </body>
 </html>
