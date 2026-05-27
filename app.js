@@ -16,12 +16,12 @@ const SEGMENTS = {
   ],
 
   en: [
-    "$100",
-    "$500",
-    "$1000",
+    "৳100",
+    "৳500",
+    "৳1000",
     "DOA",
-    "$50",
-    "$20"
+    "৳50",
+    "৳20"
   ]
 
 };
@@ -102,63 +102,34 @@ const TEXTS = {
     doa: [
 
       "আল্লাহ আপনার জীবন সুখময় করুন। আমীন। 🤲",
-
       "আপনার জন্য অনেক দোয়া রইল। 🌙",
-
       "দোয়া তো অমূল্য — টাকায় কি সব কেনা যায়? ✨",
-
       "আল্লাহ আপনাকে উত্তম দুনিয়া ও আখিরাতে দান করুন। 💚",
-
       "একটি খাঁটি দোয়া হাজার টাকার চেয়ে দামি। 🌟",
-
       "আপনার জীবনে বরকত, শান্তি ও সুখ নেমে আসুক। 🌸",
-
       "ঈদের আনন্দ আপনার হৃদয় ভরে তুলুক। ✨",
-
       "আল্লাহ আপনার সকল নেক আশা পূরণ করুন। 🤍",
-
       "আপনার জন্য অফুরন্ত রহমত ও ভালোবাসা রইল। 🌙",
-
       "জীবনের প্রতিটি পথে আল্লাহ আপনার সহায় হোন। 🤲",
-
       "আপনার ঘর ভরে উঠুক শান্তি ও হাসিতে। 💫",
-
       "ঈদ হোক আপনার জীবনের নতুন সুখের শুরু। 🌟",
-
       "আল্লাহ আপনার দুঃখগুলো ক্ষমা করে দিন। 💚",
-
       "আপনার প্রতিটি দিন হোক বরকতময়। ✨",
-
       "দোয়ার চেয়ে সুন্দর উপহার আর কিছু নেই। 🤍",
-
       "আল্লাহ আপনার রিজিক ও সুখ বাড়িয়ে দিন। 🌸",
-
       "আপনার জীবনে নেমে আসুক চাঁদের মতো প্রশান্তি। 🌙",
-
       "হাসি, সুখ আর শান্তিতে কাটুক আপনার দিনগুলো। 💫",
-
       "আল্লাহ আপনাকে সর্বদা হেফাজতে রাখুন। 🤲",
-
       "আপনার হৃদয় ভরে উঠুক ঈদের আনন্দে। ✨",
-
       "আপনার জন্য রইল অন্তরের গভীর দোয়া। 💚",
-
       "আল্লাহ আপনার পরিবারকে সুখে রাখুন। 🌸",
-
       "প্রতিটি সকাল হোক আপনার জন্য রহমতের বার্তা। 🌙",
-
       "আপনার জীবনের প্রতিটি অধ্যায় সুন্দর হোক। ✨",
-
       "ভালোবাসা, শান্তি ও বরকতে ভরে উঠুক আপনার জীবন। 🤍",
-
       "আল্লাহ আপনাকে নেক পথে অটল রাখুন। 🤲",
-
       "আপনার মন থেকে সব কষ্ট দূর হয়ে যাক। 💫",
-
       "ঈদের খুশি আপনার জীবনে দীর্ঘস্থায়ী হোক। 🌟",
-
       "আপনার জন্য রইল চাঁদের আলোয় ভরা শুভেচ্ছা। 🌙",
-
       "আল্লাহ আপনার মুখে সবসময় হাসি রাখুন। 💚"
 
     ]
@@ -216,63 +187,34 @@ Eid Mubarak! ✨`,
     doa: [
 
       "May Allah fill your life with happiness and peace. 🤲",
-
       "Sending heartfelt duas your way. 🌙",
-
       "A sincere prayer is more valuable than money. ✨",
-
       "May Allah grant you goodness in this life and the next. 💚",
-
       "May your life be filled with barakah and light. 🌟",
-
       "May peace and mercy surround your heart always. 🌸",
-
       "May your home be filled with smiles and blessings. ✨",
-
       "Wishing you endless happiness this Eid. 🤍",
-
       "May Allah guide and protect you at every step. 🌙",
-
       "May your days shine with joy and serenity. 🤲",
-
       "May your future be bright with hope and success. 💫",
-
       "May Allah ease every hardship in your life. 🌟",
-
       "A beautiful dua is the greatest gift of all. 💚",
-
       "May your heart always stay close to peace and faith. ✨",
-
       "Wishing you warmth, kindness, and endless blessings. 🤍",
-
       "May your soul find comfort and tranquility. 🌸",
-
       "May Allah keep you smiling through every season. 🌙",
-
       "May your life overflow with mercy and barakah. 💫",
-
       "May your dreams be blessed with goodness and light. 🤲",
-
       "Wishing you a beautiful Eid full of unforgettable moments. ✨",
-
       "May Allah protect you and your loved ones always. 💚",
-
       "May happiness stay with you wherever you go. 🌟",
-
       "May your heart bloom with gratitude and joy. 🌸",
-
       "May Allah shower your life with endless rahmah. 🌙",
-
       "Wishing you comfort, success, and inner peace. ✨",
-
       "May your journey through life be filled with blessings. 🤍",
-
       "May every sunrise bring hope and happiness to you. 🤲",
-
       "May your heart stay light and your soul stay peaceful. 💫",
-
       "May Allah accept all your sincere prayers. 🌟",
-
       "Wishing you love, laughter, and beautiful memories this Eid. 💚"
 
     ]
@@ -451,6 +393,13 @@ function drawWheel(){
 
       ctx.fill();
 
+      ctx.strokeStyle =
+        'rgba(255,255,255,0.08)';
+
+      ctx.lineWidth = 2;
+
+      ctx.stroke();
+
       ctx.save();
 
       ctx.translate(cx,cy);
@@ -475,6 +424,11 @@ function drawWheel(){
           ? `bold ${size * 0.07}px sans-serif`
           : `bold ${size * 0.06}px sans-serif`;
 
+      ctx.shadowColor =
+        'rgba(0,0,0,0.5)';
+
+      ctx.shadowBlur = 5;
+
       ctx.fillText(
         label,
         r * 0.82,
@@ -487,8 +441,6 @@ function drawWheel(){
   );
 
 }
-
-drawWheel();
 
 /* =========================================
    HELPERS
@@ -549,21 +501,39 @@ function spinWheel(){
     'is-spinning'
   );
 
-  const doaAngle =
-    360 -
-    (DOA_INDEX * SEG_DEG) -
-    (SEG_DEG / 2);
+  /* ALWAYS LAND ON DOA */
 
-  const target =
+  const targetAngle =
+    360 -
+    (
+      DOA_INDEX *
+      SEG_DEG
+    ) -
+    (
+      SEG_DEG / 2
+    );
+
+  const extraSpins =
+    5 +
+    Math.floor(
+      Math.random() * 3
+    );
+
+  const offset =
+    (Math.random() * 8) - 4;
+
+  const finalTarget =
     currentAngle +
-    (6 * 360) +
-    doaAngle +
-    ((Math.random()*10)-5);
+    (extraSpins * 360) +
+    targetAngle +
+    offset;
 
   const start =
     currentAngle;
 
-  const duration = 5200;
+  const duration =
+    5200 +
+    Math.random() * 800;
 
   let startTime = null;
 
@@ -586,7 +556,9 @@ function spinWheel(){
 
     currentAngle =
       start +
-      (target - start) * eased;
+      (
+        finalTarget - start
+      ) * eased;
 
     wheel.style.transform =
       `rotate(${currentAngle}deg)`;
@@ -598,6 +570,12 @@ function spinWheel(){
       );
 
     }else{
+
+      currentAngle =
+        finalTarget;
+
+      wheel.style.transform =
+        `rotate(${currentAngle}deg)`;
 
       isSpinning = false;
 
@@ -802,3 +780,4 @@ document.addEventListener(
 ========================================= */
 
 updateLanguage();
+drawWheel();
