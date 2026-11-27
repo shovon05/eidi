@@ -1,0 +1,16 @@
+{
+  "name": "eid-salami-spinner",
+  "version": "2.0.0",
+  "description": "Festive bilingual Eid Salami Spinner web app built with HTML, CSS, and Vanilla JS.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "eid",
+    "salami",
+    "spinner",
+    "bangla",
+    "vanilla-js"
+  ],
+  "license": "MIT"
+}

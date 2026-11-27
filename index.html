@@ -2,240 +2,254 @@
 <html lang="bn">
 
 <head>
-
   <meta charset="UTF-8" />
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
+    name="description"
+    content="Eid Salami Spinner — Spin the festive wheel, enter your name, and receive a heartfelt Islamic Eid dua instead of money."
   />
+  <meta name="theme-color" content="#03110d" />
 
   <title>Eid Salami Spinner ✨</title>
 
+  <!-- Inline SVG Crescent Favicon -->
   <link
-    rel="stylesheet"
-    href="style.css"
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23041912'/%3E%3Cpath d='M38 14a18 18 0 1 0 14 29A15 15 0 0 1 38 14z' fill='%23f5c842'/%3E%3Ccircle cx='44' cy='21' r='2.5' fill='%23ffe680'/%3E%3C/svg%3E"
   />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
-  >
-
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
-  >
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Cinzel+Decorative:wght@700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel+Decorative:wght@700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
     rel="stylesheet"
-  >
+  />
 
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
 
   <script
-    src="app.js"
+    src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"
     defer
   ></script>
-
+  <script src="app.js" defer></script>
 </head>
 
 <body>
+  <!-- Animated Starfield Background -->
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
 
-  <canvas id="stars-canvas"></canvas>
+  <!-- Subtle Geometric Pattern & Ambient Glows -->
+  <div class="geo-pattern" aria-hidden="true"></div>
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="accent-bar" aria-hidden="true"></div>
 
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
+  <!-- Top Utility Controls -->
+  <div class="top-controls">
+    <button
+      id="soundToggle"
+      class="utility-btn sound-toggle"
+      type="button"
+      aria-label="Toggle sound effects"
+      aria-pressed="true"
+    >
+      <span class="sound-icon" id="soundIcon" aria-hidden="true">🔊</span>
+      <span id="soundText">Sound</span>
+    </button>
 
-  <div class="accent-bar"></div>
+    <button
+      id="langToggle"
+      class="utility-btn lang-toggle"
+      type="button"
+      aria-label="Switch language"
+    >
+      English
+    </button>
+  </div>
 
-  <!-- LANGUAGE BUTTON -->
-  <button
-    id="langToggle"
-    class="lang-toggle"
-  >
-    English
-  </button>
-
-  <div class="page">
+  <!-- Main Content -->
+  <main class="page">
 
     <!-- HEADER -->
-    <div class="header">
-
+    <header class="header">
       <div class="eid-badge">
-
-        <span class="crescent">☽</span>
-
-        <span id="badgeText">
-          Eid Salami Spinner
-        </span>
-
-        <span class="crescent">☽</span>
-
+        <span class="crescent" aria-hidden="true">☽</span>
+        <span id="badgeText">Eid Salami Spinner</span>
+        <span class="crescent" aria-hidden="true">☽</span>
       </div>
 
-      <h1 id="mainTitle">
-        ঈদ মোবারক!
-      </h1>
+      <h1 id="mainTitle">ঈদ মোবারক!</h1>
 
-      <div
-        class="subtitle"
-        id="subtitle"
-      >
-        May joy find you this Eid
-      </div>
+      <p class="subtitle" id="subtitle">
+        আপনার জন্য রইল ভালোবাসা ও দোয়া ✨
+      </p>
+    </header>
 
-    </div>
-
-    <div class="divider">
+    <div class="divider" aria-hidden="true">
       <span>✦</span>
     </div>
 
-    <!-- INPUT -->
-    <div class="input-card">
-
-      <label
-        class="input-label"
-        id="inputLabel"
-      >
+    <!-- NAME INPUT CARD -->
+    <section class="input-card" aria-label="Recipient name">
+      <label class="input-label" id="inputLabel" for="nameInput">
         আপনার নাম লিখুন 🌙
       </label>
 
       <div class="input-row">
-
         <input
           type="text"
           id="nameInput"
           class="name-input"
           placeholder="নাম দিন এখানে..."
+          maxlength="40"
           autocomplete="off"
+          aria-describedby="inputError"
         />
-
+        <button
+          type="button"
+          id="clearNameBtn"
+          class="clear-input-btn"
+          aria-label="Clear name"
+          hidden
+        >
+          ✕
+        </button>
       </div>
 
-    </div>
+      <p
+        id="inputError"
+        class="input-error"
+        role="alert"
+        aria-live="polite"
+      ></p>
+    </section>
 
-    <!-- WHEEL -->
-    <div class="wheel-wrapper">
-
-      <div class="pointer"></div>
-
-      <div
-        class="wheel-outer"
-        id="wheelOuter"
-      >
-
-        <div class="wheel-canvas-wrap">
-
-          <canvas id="wheel"></canvas>
-
-          <div class="spinning-ring"></div>
-
+    <!-- WHEEL SECTION -->
+    <section class="wheel-section" aria-label="Salami spinning wheel">
+      <div class="wheel-wrapper">
+        <!-- Ornate Downward-Pointing SVG Pointer -->
+        <div class="pointer" id="wheelPointer" aria-hidden="true">
+          <svg viewBox="0 0 40 48" width="38" height="46" fill="none">
+            <defs>
+              <linearGradient id="pointerGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff0a6" />
+                <stop offset="50%" stop-color="#f5c842" />
+                <stop offset="100%" stop-color="#b88310" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M20 46L5 18C2.5 13 6.5 4 20 4C33.5 4 37.5 13 35 18L20 46Z"
+              fill="url(#pointerGold)"
+              stroke="#3a2600"
+              stroke-width="2"
+            />
+            <circle cx="20" cy="15" r="5.5" fill="#0d9b6e" stroke="#fff0a6" stroke-width="2" />
+          </svg>
         </div>
 
-        <div class="wheel-center">
-          🌙
+        <div class="wheel-outer" id="wheelOuter">
+          <div class="spinning-ring" aria-hidden="true"></div>
+          <div class="wheel-canvas-wrap">
+            <canvas
+              id="wheel"
+              role="img"
+              aria-label="Eid Salami Wheel with money amounts and Doa slice"
+            ></canvas>
+          </div>
+          <div class="wheel-center" aria-hidden="true">
+            <span class="wheel-center-icon">🌙</span>
+          </div>
         </div>
-
       </div>
 
-    </div>
+      <!-- SPIN CTA -->
+      <div class="spin-controls">
+        <button
+          class="spin-btn"
+          id="spinBtn"
+          type="button"
+        >
+          <span class="spin-btn-glow" aria-hidden="true"></span>
+          <span id="spinBtnText">চাকা ঘোরান</span>
+        </button>
 
-    <!-- BUTTON -->
-    <button
-      class="spin-btn"
-      id="spinBtn"
-      onclick="spinWheel()"
-    >
-      SPIN
-    </button>
+        <p class="spin-hint" id="spinHint">
+          আপনার ভাগ্যে কী আছে? ✨
+        </p>
+      </div>
+    </section>
 
     <!-- FOOTER -->
-    <div class="footer">
-
-      <span id="footerText">
-        Made with 🤍 by
-      </span>
-
+    <footer class="footer">
+      <span id="footerText">Made with 🤍 by</span>
       <a
         href="https://github.com/shovon05"
         target="_blank"
+        rel="noopener noreferrer"
       >
         shovon
       </a>
-
-    </div>
-
-  </div>
+    </footer>
+  </main>
 
   <!-- MODAL OVERLAY -->
-  <div
-    id="modalOverlay"
-    onclick="closeModal()"
-  ></div>
+  <div id="modalOverlay" aria-hidden="true"></div>
 
   <!-- RESULT MODAL -->
-  <div id="resultModal">
-
-    <span class="modal-icon">
-      🤲
-    </span>
-
-    <div
-      class="modal-title"
-      id="modalTitle"
+  <div
+    id="resultModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <button
+      type="button"
+      class="modal-close-x"
+      id="modalCloseX"
+      aria-label="Close modal"
     >
-      আপনার সালামি!
-    </div>
+      ✕
+    </button>
 
-    <div
-      class="modal-name"
-      id="modalName"
-    ></div>
+    <div class="modal-icon" aria-hidden="true">🤲</div>
+
+    <h2 class="modal-title" id="modalTitle">আপনার সালামি!</h2>
+
+    <div class="modal-name" id="modalName"></div>
 
     <div class="modal-result-box">
-
-      <div class="modal-doa-arabic">
+      <div class="modal-doa-arabic" id="modalDoaArabic" lang="ar" dir="rtl">
         اللَّهُمَّ بَارِكْ
       </div>
 
-      <div
-        class="modal-doa-bn"
-        id="modalDoaText"
-      >
-        দোয়া 🌙
-      </div>
+      <div class="modal-doa-badge" id="modalDoaText">দোয়া 🌙</div>
 
+      <p class="modal-message" id="modalMessage"></p>
     </div>
 
-    <div
-      class="modal-message"
-      id="modalMessage"
-    ></div>
-
     <div class="modal-actions">
-
       <button
         class="modal-btn modal-btn-outline"
         id="ameenBtn"
-        onclick="closeModal()"
+        type="button"
       >
-        AMEEN
+        আমীন
       </button>
 
       <button
         class="modal-btn modal-btn-share"
         id="btnShare"
-        onclick="shareResult()"
+        type="button"
       >
-        SHARE
+        শেয়ার করুন
       </button>
-
     </div>
-
   </div>
 
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
+
 </html>
